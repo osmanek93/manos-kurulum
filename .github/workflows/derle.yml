@@ -1,0 +1,60 @@
+name: Derle
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  derle:
+    runs-on: ubuntu-latest
+    env:
+      KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Projeyi ac
+        run: unzip -q -o proje.zip -d proje
+
+      - name: Imza anahtari
+        run: |
+          if [ -z "$KS_PASS" ]; then echo "::error::KEYSTORE_PASSWORD secret tanimli degil"; exit 1; fi
+          echo "KS_FILE=$GITHUB_WORKSPACE/proje/manos.jks" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: ManOs Player derle
+        working-directory: proje/HizliTV
+        run: gradle assembleRelease -Pvc=${{ github.run_number }} --no-daemon --stacktrace
+
+      - name: APK'yi kurulum paketine koy
+        run: cp proje/HizliTV/app/build/outputs/apk/release/app-release.apk proje/ManOsKurulum/app/src/main/assets/app.apk
+
+      - name: Kurulum uygulamasini derle
+        working-directory: proje/ManOsKurulum
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease -Pvc=${{ github.run_number }} --no-daemon --stacktrace
+
+      - name: Dosyalari hazirla
+        run: |
+          mkdir out
+          cp proje/HizliTV/app/build/outputs/apk/release/app-release.apk out/ManOs-Player.apk
+          cp proje/ManOsKurulum/app/build/outputs/apk/release/*.apk out/ManOs-Kurulum.apk
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ github.run_number }}
+          name: Surum ${{ github.run_number }}
+          files: out/*.apk
+          make_latest: true

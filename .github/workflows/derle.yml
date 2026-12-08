@@ -1,5 +1,11 @@
 name: Derle
 
+# ===== LISTE ADRESLERI: sadece tirnak icindeki linkleri degistirin =====
+env:
+  TV_URL: "https://m3u.ch/pl/cad153c8a0017ddd0ed9d94626d4e839_ae67b8c979274afbf65045873f61a3ec.m3u"
+  FILM_URL: "https://raw.githubusercontent.com/GitLatte/patr0n/refs/heads/site/lists/power-sinema.m3u"
+# ======================================================================
+
 on:
   push:
     branches: [ main ]

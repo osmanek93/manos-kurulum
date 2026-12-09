@@ -31,6 +31,17 @@
     box-shadow:0 10px 28px #e5393566;
   }
   .btn:active{transform:translateY(1px)}
+  .btn.off{background:#ffffff1f;box-shadow:none;color:var(--muted);pointer-events:none}
+  .gate{display:grid;gap:10px;margin:0 0 14px}
+  .step{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .step .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);display:grid;place-items:center;font-weight:700}
+  .step .t{flex:1}
+  .step .t small{display:block;color:var(--muted);font-size:13px}
+  .step .s{flex:none;font-size:13px;color:var(--muted);min-width:3.5em;text-align:right}
+  .step.done{border-color:#4cd98a88}
+  .step.done .n{background:#2fbf71}
+  .step.done .s{color:#7ff0b0}
   .meta{text-align:center;color:var(--muted);font-size:14px;margin:12px 0 0;min-height:1.4em}
   h2{font-size:18px;margin:36px 0 12px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 18px}
@@ -57,13 +68,24 @@
   <h1>ManOs Player</h1>
   <p class="sub">Android Auto'da canlı TV, filmler, YouTube, müzik, radyo ve IPTV. Tek dokunuşla kurulur.</p>
 
-  <a class="btn" id="dl" href="https://github.com/osmanek93/manos-kurulum/releases/latest/download/ManOs-Kurulum.apk">⬇ ManOs Kurulum'u indir</a>
-  <p class="meta" id="meta">Son sürüm indirilecek</p>
+  <div class="gate">
+    <a class="step" id="s1" href="https://www.youtube.com/@ekiciosman?sub_confirmation=1" target="_blank" rel="noopener">
+      <span class="n">1</span><span class="t">Kanala abone ol<small>Osman Ekici · YouTube</small></span><span class="s" id="t1">Aç</span>
+    </a>
+    <a class="step" id="s2" href="https://youtu.be/XGgh0P0hxEc" target="_blank" rel="noopener">
+      <span class="n">2</span><span class="t">Videoyu izle<small>Açılan videoyu izleyin</small></span><span class="s" id="t2">Aç</span>
+    </a>
+    <a class="step" id="s3" href="https://youtu.be/XGgh0P0hxEc" target="_blank" rel="noopener">
+      <span class="n">3</span><span class="t">Videoyu beğen<small>Videonun altındaki 👍 düğmesine dokunun</small></span><span class="s" id="t3">Aç</span>
+    </a>
+  </div>
+  <a class="btn off" id="dl" href="#" aria-disabled="true">🔒 İndirmek için 3 adımı da yapın</a>
+  <p class="meta" id="meta"></p>
 
   <h2>Nasıl kurulur?</h2>
   <div class="card">
     <ol>
-      <li><span>Yukarıdaki düğmeyle <b>ManOs Kurulum</b> dosyasını indirin. Tarayıcı uyarı verirse "Yine de indir"i seçin.</span></li>
+      <li><span>Üstteki 3 adımı yapıp indirme düğmesine basın ve <b>ManOs Kurulum</b> dosyasını indirin. Tarayıcı uyarı verirse "Yine de indir"i seçin.</span></li>
       <li><span>İndirilen dosyayı açın. Telefon izin isterse <b>bu kaynaktan yüklemeye izin verin</b>.</span></li>
       <li><span>ManOs Kurulum açılınca <b>YÜKLE</b>'ye dokunun.</span></li>
       <li><span>Uygulama Android Auto'da görünmezse, Kurulum'un içindeki <b>3. adımdaki</b> ayarı yapın.</span></li>
@@ -88,6 +110,30 @@
 <script>
 (function(){
   var meta=document.getElementById('meta'), dl=document.getElementById('dl');
+  var url='https://github.com/osmanek93/manos-kurulum/releases/latest/download/ManOs-Kurulum.apk';
+  var WAIT=10, done={1:false,2:false,3:false};
+  function store(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v);}catch(e){} }
+  function refresh(){
+    if(done[1]&&done[2]&&done[3]){
+      dl.className='btn'; dl.removeAttribute('aria-disabled'); dl.href=url; dl.textContent='⬇ ManOs Kurulum\'u indir';
+    }
+  }
+  function mark(n){
+    done[n]=true; store('gate'+n,'1');
+    document.getElementById('s'+n).classList.add('done');
+    document.getElementById('t'+n).textContent='✓';
+    refresh();
+  }
+  [1,2,3].forEach(function(n){
+    var el=document.getElementById('s'+n), t=document.getElementById('t'+n), run=false;
+    if(store('gate'+n)==='1'){ mark(n); return; }
+    el.addEventListener('click',function(){
+      if(run||done[n]) return; run=true;
+      var c=WAIT; t.textContent=c+' sn';
+      var i=setInterval(function(){ c--; if(c<=0){ clearInterval(i); mark(n); } else t.textContent=c+' sn'; },1000);
+    });
+  });
+  dl.addEventListener('click',function(e){ if(!(done[1]&&done[2]&&done[3])) e.preventDefault(); });
   fetch('https://api.github.com/repos/osmanek93/manos-kurulum/releases/latest')
     .then(function(r){ if(!r.ok) throw 0; return r.json(); })
     .then(function(j){
@@ -95,7 +141,7 @@
       var d=j.published_at?new Date(j.published_at).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'}):'';
       meta.textContent='Son sürüm: 1.0.'+n+(d?' · '+d:'');
       var a=(j.assets||[]).filter(function(x){return x.name==='ManOs-Kurulum.apk';})[0];
-      if(a) dl.href=a.browser_download_url;
+      if(a){ url=a.browser_download_url; if(done[1]&&done[2]&&done[3]) dl.href=url; }
     })
     .catch(function(){ meta.textContent=''; });
 })();

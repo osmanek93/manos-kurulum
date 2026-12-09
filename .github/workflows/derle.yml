@@ -13,6 +13,12 @@ env:
 on:
   push:
     branches: [ main ]
+    # Sadece bu dosyalar degisirse derleme yapilmaz (yeni surum ve guncelleme bildirimi cikmaz)
+    paths-ignore:
+      - 'index.html'
+      - 'duyuru.txt'
+      - 'README.md'
+      - 'linkler.txt'
   workflow_dispatch:
 
 permissions:

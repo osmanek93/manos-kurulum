@@ -6,6 +6,8 @@ env:
   FILM_URL: "https://raw.githubusercontent.com/GitLatte/patr0n/refs/heads/site/lists/power-sinema.m3u"
   # Bos birakilirsa uygulamanin icindeki radyo listesi kullanilir
   RADIO_URL: ""
+  # Yeni video bildirimi için YouTube kanal kimliği (boşsa bildirim kapalı)
+  YT_CHANNEL: "UCIU2uIfANKDdCI4hKhzJW0w"
 # ======================================================================
 
 on:

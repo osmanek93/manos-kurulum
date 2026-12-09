@@ -1,2 +1,2 @@
-Yeni Güncelleme
-ManOS Auto uygulamamıza güncelleme gelmiştir lütfen uygulamadaki ayarlar sekmesine girip güncellemeleri denetleyiniz.
+Arkaplan Kişiselleştirmesi
+Artık uygulamamızdaki arkaplanı kendiniz belirleyebilirsiniz.Telefonunuzdaki ayarlar sekmesinden değiştirebilirsiniz.

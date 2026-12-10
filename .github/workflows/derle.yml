@@ -12,7 +12,8 @@ env:
 
 on:
   push:
-    branches: [ main ]
+    # main = herkese yayin, test = sadece sizin deneme surumunuz (kullanicilara bildirim gitmez)
+    branches: [ main, test ]
     # Sadece bu dosyalar degisirse derleme yapilmaz (yeni surum ve guncelleme bildirimi cikmaz)
     paths-ignore:
       - 'index.html'
@@ -70,7 +71,8 @@ jobs:
 
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v${{ github.run_number }}
-          name: Surum ${{ github.run_number }}
+          tag_name: ${{ github.ref_name == 'main' && format('v{0}', github.run_number) || format('test-{0}', github.run_number) }}
+          name: ${{ github.ref_name == 'main' && format('Surum {0}', github.run_number) || format('DENEME surumu {0}', github.run_number) }}
           files: out/*.apk
-          make_latest: true
+          prerelease: ${{ github.ref_name != 'main' }}
+          make_latest: ${{ github.ref_name == 'main' }}

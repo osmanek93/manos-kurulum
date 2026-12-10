@@ -1,2 +1,2 @@
-Arkaplan Kişiselleştirmesi
-Artık uygulamamızdaki arkaplanı kendiniz belirleyebilirsiniz.Telefonunuzdaki ayarlar sekmesinden değiştirebilirsiniz.
+Test Aşaması
+Şuan size daha iyi bir deneyim sunabilmek için uygulama test aşamasında olduğu için güncellemeler gelcektir Lütfen test bitince güncellemelerden haberdar olmak için bildirimleri kapatmayın

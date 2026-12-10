@@ -1,2 +1,2 @@
-Test Aşaması
-Şuan size daha iyi bir deneyim sunabilmek için uygulama test aşamasında olduğu için güncellemeler gelcektir Lütfen test bitince güncellemelerden haberdar olmak için bildirimleri kapatmayın
+Sesli Komut
+Sesli komutun çalışabilmesi için telefonda bir defaya mahsus uygulamayı açıp mikrofona izin vermeniz gerekiyor. Komutları YouTube Osman Ekici ara gibi başta uygulama adını söyleyip açabilirsiniz.

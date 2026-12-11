@@ -1,2 +1,2 @@
-Youtube Videomun Yorumlarında Geri Bildirimleri Belirtin
-Birçok hata giderildi kişiselleştirmeler eklendi uygulama daha stabil hale getirildi ana menü sesli denetim klavye tuşları esnetik ve stabil hale geldi.Bein Connect deneysel olarak eklendi dönüşlerinizi lütfen youtube videosunda yorumlarda belirtin.
+Medya Oynatıcı
+Telefonunuzdaki video ve sesleri bu sekmede açıp oynatabilirsiniz uygulama ilk açılışta sizden bunun için sizden medyalara erişim izni ister. İsterseniz daha sonra uygulamada ayarlar kısmında izinlere erişebilir kapatıp açabilirsiniz.

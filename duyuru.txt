@@ -1,2 +1,2 @@
-Medya Oynatıcı
-Telefonunuzdaki video ve sesleri bu sekmede açıp oynatabilirsiniz uygulama ilk açılışta sizden bunun için sizden medyalara erişim izni ister. İsterseniz daha sonra uygulamada ayarlar kısmında izinlere erişebilir kapatıp açabilirsiniz.
+Duyuru
+Arkadaşlar uygulama istediğimiz düzeye hemen hemen geldiğini düşünüyorum bundan sonraki güncellemeler bu kadar sık gelmicektir. İlginize teşekkür ederim. Güncelleme Bildirimlerinizi açık tutun.

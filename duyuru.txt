@@ -1,2 +1,2 @@
-Tam Ekran modu
-Size artık iki uygulama gelicek küçük multimedya ekranlarında eski player ı kullanmaya devam edebilirsiniz geniş ekranlar için tam ekran uygulamasına basın küçük ekran çıkarsa kısayollarda görünen manos a bi kere daha tıklayın
+Ana Ekran İstenmeyen Simgeleri Gizleme
+Ayarlar bölümüne ana ekran düzeni geldi istemediğiniz sekmeleri ana ekrandan kapatabilirsiniz

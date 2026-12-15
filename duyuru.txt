@@ -1,2 +1,2 @@
-Tam Ekran modu Widgetler
-Artık Manos player‘a tam ekran modu geldi saat ve Hava Durumu widget eklendi ana ekrandaki Kullanmadığınız uygulamalar artık ayarlardan düzenleniyor görünür gizli yapabiliyorsunuz
+Tam Ekran modu
+Size artık iki uygulama gelicek küçük multimedya ekranlarında eski player ı kullanmaya devam edebilirsiniz geniş ekranlar için tam ekran uygulamasına basın küçük ekran çıkarsa kısayollarda görünen manos a bi kere daha tıklayın

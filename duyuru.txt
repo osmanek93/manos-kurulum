@@ -1,2 +1,2 @@
-Ana Ekran İstenmeyen Simgeleri Gizleme
-Ayarlar bölümüne ana ekran düzeni geldi istemediğiniz sekmeleri ana ekrandan kapatabilirsiniz
+Canlı TV Kanalları
+Canlı tv kanalları açılmayan kanallar elendi daha fazla kanal seçeneği eklendi

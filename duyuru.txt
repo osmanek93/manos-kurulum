@@ -1,2 +1,2 @@
-Canlı TV ve Filmler
-Yeni kullanıcılarda hata veren filmler ve canlı TV sekmesi düzeltildi
+Tam Ekran modu Widgetler
+Artık Manos player‘a tam ekran modu geldi saat ve Hava Durumu widget eklendi ana ekrandaki Kullanmadığınız uygulamalar artık ayarlardan düzenleniyor görünür gizli yapabiliyorsunuz

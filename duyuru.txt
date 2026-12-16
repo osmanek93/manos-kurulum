@@ -1,2 +1,5 @@
-Canlı TV Kanalları
-Canlı tv kanalları açılmayan kanallar elendi daha fazla kanal seçeneği eklendi
+Güncellemeler
+IPTV kendi kendine çöküyordu hatalar düzeltildi
+YouTube YouTube music reklam engelleyici eklendi
+Geri viteste ve araç sensörleri devreye girdiğinde ses ve canlı yayınlar kapanıyordu artık sadece sesi kısıyor
+Canlı TV’deki liste kaydırılyordu hata düzeltildi

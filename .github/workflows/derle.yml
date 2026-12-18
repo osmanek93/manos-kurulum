@@ -3,7 +3,7 @@ name: Derle
 # ===== LISTE ADRESLERI: sadece tirnak icindeki linkleri degistirin =====
 env:
   TV_URL: "https://raw.githubusercontent.com/osmanek93/manos-list/refs/heads/main/legal_kanallar.m3u"
-  FILM_URL: "https://raw.githubusercontent.com/osmanek93/manos-list/refs/heads/main/power-sinema.m3u"
+  FILM_URL: "https://raw.githubusercontent.com/GitLatte/patr0n/refs/heads/site/lists/power-sinema.m3u"
   # Bos birakilirsa uygulamanin icindeki radyo listesi kullanilir
   RADIO_URL: ""
   # Yeni video bildirimi için YouTube kanal kimliği (boşsa bildirim kapalı)
@@ -37,8 +37,11 @@ jobs:
         run: unzip -q -o proje.zip -d proje
 
       - name: Imza anahtari
+        env:
+          KS_B64: ${{ secrets.KEYSTORE_B64 }}
         run: |
-          if [ -z "$KS_PASS" ]; then echo "::error::KEYSTORE_PASSWORD secret tanimli degil"; exit 1; fi
+          if [ -z "$KS_PASS" ] || [ -z "$KS_B64" ]; then echo "::error::KEYSTORE_PASSWORD veya KEYSTORE_B64 secret tanimli degil"; exit 1; fi
+          echo "$KS_B64" | base64 -d > "$GITHUB_WORKSPACE/proje/manos.jks"
           echo "KS_FILE=$GITHUB_WORKSPACE/proje/manos.jks" >> "$GITHUB_ENV"
 
       - uses: actions/setup-java@v4

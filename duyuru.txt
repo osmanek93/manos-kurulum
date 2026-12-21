@@ -1,4 +1,2 @@
-Güncellemeler
-Ayarlardan simge boyutları ayarlanabilir
-Tv kanalları sıralandı ve ayıklandı
-Güncelleme sonrarı radyo favorileri kaybolma hatası düzeltildi
+Filmler sekmesi
+Filmler sekmesindeki hata düzeltildi artık filmler oynuyor

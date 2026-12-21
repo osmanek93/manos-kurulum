@@ -2,7 +2,7 @@ name: Derle
 
 # ===== LISTE ADRESLERI: sadece tirnak icindeki linkleri degistirin =====
 env:
-  TV_URL: "https://antensiztv.com.tr/turktv.m3u"
+  TV_URL: "https://raw.githubusercontent.com/osmanek93/manos-list/refs/heads/main/turk_kanallar_yasal.m3u"
   FILM_URL: "https://raw.githubusercontent.com/GitLatte/patr0n/refs/heads/site/lists/power-sinema.m3u"
   # Bos birakilirsa uygulamanin icindeki radyo listesi kullanilir
   RADIO_URL: ""

@@ -1,2 +1,4 @@
-Güncelleme
-Arkadaşlar bir çok kullanıcı uygulamayı güncellememiş uygulamayı yeni özellikler eklendi ayarlardan güncellemeleri kontrol etmeyi unutmayın
+Güncellemeler
+Ayarlardan simge boyutları ayarlanabilir
+Tv kanalları sıralandı ve ayıklandı
+Güncelleme sonrarı radyo favorileri kaybolma hatası düzeltildi

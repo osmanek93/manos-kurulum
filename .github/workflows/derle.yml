@@ -44,6 +44,22 @@ jobs:
           echo "$KS_B64" | base64 -d > "$GITHUB_WORKSPACE/proje/manos.jks"
           echo "KS_FILE=$GITHUB_WORKSPACE/proje/manos.jks" >> "$GITHUB_ENV"
 
+      - name: Surum numarasi
+        run: |
+          # 1.5.11 tabani 221: ilk derleme 221, sonra her derlemede artar
+          VC=$(( 222 + ${{ github.run_number }} ))
+          # Zip'in icindeki gradle.properties: nav=1 ise navigasyon surumu, degilse normal surum
+          NAV=$(grep -E '^nav=' proje/HizliTV/gradle.properties | tail -1 | cut -d= -f2 | tr -d '[:space:]')
+          if [ "$NAV" = "1" ]; then
+            echo "APK_NAME=ManOs-Player-Navigasyon.apk" >> "$GITHUB_ENV"
+            echo "REL_NAME=Navigasyon Surum $VC" >> "$GITHUB_ENV"
+          else
+            echo "APK_NAME=ManOs-Player.apk" >> "$GITHUB_ENV"
+            echo "REL_NAME=Surum $VC" >> "$GITHUB_ENV"
+          fi
+          echo "VC=$VC" >> "$GITHUB_ENV"
+          echo "REL_TAG=v$VC" >> "$GITHUB_ENV"
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -55,27 +71,27 @@ jobs:
 
       - name: ManOs Player derle
         working-directory: proje/HizliTV
-        run: gradle assembleRelease -Pvc=${{ github.run_number }} --no-daemon --stacktrace
+        run: gradle assembleRelease -Pvc=$VC --no-daemon --stacktrace
 
-      - name: APK'yi kurulum paketine koy
-        run: cp proje/HizliTV/app/build/outputs/apk/release/app-release.apk proje/ManOsKurulum/app/src/main/assets/app.apk
+      - name: APK'yi sakla ve kurulum paketine koy
+        run: |
+          mkdir -p out
+          cp proje/HizliTV/app/build/outputs/apk/release/app-release.apk "out/$APK_NAME"
+          cp proje/HizliTV/app/build/outputs/apk/release/app-release.apk proje/ManOsKurulum/app/src/main/assets/app.apk
 
       - name: Kurulum uygulamasini derle
         working-directory: proje/ManOsKurulum
         run: |
           chmod +x gradlew
-          ./gradlew assembleRelease -Pvc=${{ github.run_number }} --no-daemon --stacktrace
+          ./gradlew assembleRelease -Pvc=$VC --no-daemon --stacktrace
 
-      - name: Dosyalari hazirla
-        run: |
-          mkdir out
-          cp proje/HizliTV/app/build/outputs/apk/release/app-release.apk out/ManOs-Player.apk
-          cp proje/ManOsKurulum/app/build/outputs/apk/release/*.apk out/ManOs-Kurulum.apk
+      - name: Kurulum APK'sini sakla
+        run: cp proje/ManOsKurulum/app/build/outputs/apk/release/*.apk out/ManOs-Kurulum.apk
 
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ github.ref_name == 'main' && format('v{0}', github.run_number) || format('test-{0}', github.run_number) }}
-          name: ${{ github.ref_name == 'main' && format('Surum {0}', github.run_number) || format('DENEME surumu {0}', github.run_number) }}
+          tag_name: ${{ github.ref_name == 'main' && env.REL_TAG || format('test-{0}', env.VC) }}
+          name: ${{ github.ref_name == 'main' && env.REL_NAME || format('DENEME surumu {0}', env.VC) }}
           files: out/*.apk
           prerelease: ${{ github.ref_name != 'main' }}
           make_latest: ${{ github.ref_name == 'main' }}

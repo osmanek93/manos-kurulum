@@ -1,2 +1,2 @@
-Filmler sekmesi
-Filmler sekmesindeki hata düzeltildi artık filmler oynuyor
+Güncelleme
+Arkadaşlar merhaba yeni bir güncelleme yayınladım güncellemeyi yükledikten sonra eski sürüme dönmek isteyen arkadaşlar ayarlarda en altta eski sürüme dön e basarak dönebilirler simge boyutu ayarlamak için sürekleme değilde tıklama hareketiyle ayarlayın.

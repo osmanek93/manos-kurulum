@@ -1,2 +1,5 @@
-Güncelleme
-Arkadaşlar merhaba yeni bir güncelleme yayınladım güncellemeyi yükledikten sonra eski sürüme dönmek isteyen arkadaşlar ayarlarda en altta eski sürüme dön e basarak dönebilirler simge boyutu ayarlamak için sürekleme değilde tıklama hareketiyle ayarlayın.
+Yeni Sürüm
+IPTV sorunları giderildi.
+Direksiyon tuşları çalışır hale getirildi.
+Medya sekmesindeki liste kaydırılmama hatası düzeltildi.
+Ekranın altındaki son izlenenler bölümü artık ayarlardan kapatılabiliyor

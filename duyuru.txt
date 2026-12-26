@@ -1,5 +1,3 @@
-Yeni Sürüm
-IPTV sorunları giderildi.
-Direksiyon tuşları çalışır hale getirildi.
-Medya sekmesindeki liste kaydırılmama hatası düzeltildi.
-Ekranın altındaki son izlenenler bölümü artık ayarlardan kapatılabiliyor
+Youtube Hype
+Arkadaşlar sizlerden ricam normal günlük rutin çalışmamın üzerine sizlerede güzel bi uygulama verebilmek için çabalıyorum son videomda beğene basıp ücretsiz HYPE atarmısınız. Teşekkürler
+link: https://youtu.be/qNnGqh1s388
